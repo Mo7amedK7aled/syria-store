@@ -1,0 +1,4 @@
+configs/db_connect.local.php
+.DS_Store
+Thumbs.db
+node_modules/
