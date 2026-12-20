@@ -1,0 +1,358 @@
+.auth-page {
+    background:
+        radial-gradient(circle at top left, rgba(244, 162, 97, 0.22), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(231, 111, 81, 0.18), transparent 30rem),
+        #F8FAFC;
+}
+
+.auth-card,
+.checkout-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.10), 0 8px 24px rgba(244, 162, 97, 0.08);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #E2E8F0;
+    border-radius: 1.25rem;
+    padding: 0 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: #F4A261;
+    box-shadow: 0 0 0 4px rgba(244, 162, 97, 0.16);
+    transform: translateY(-1px);
+}
+
+.input-wrap i {
+    color: #94A3B8;
+    width: 1rem;
+    text-align: center;
+}
+
+.input-wrap input,
+.input-wrap select {
+    width: 100%;
+    min-height: 3.1rem;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 0.95rem;
+    color: #0F172A;
+}
+
+.input-wrap input::placeholder {
+    color: #94A3B8;
+}
+
+.password-toggle {
+    color: #94A3B8;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #E76F51;
+    transform: scale(1.08);
+}
+
+.field-error {
+    min-height: 1.1rem;
+    margin-top: 0.35rem;
+    color: #DC2626;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.input-wrap.invalid {
+    border-color: #FCA5A5;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.10);
+}
+
+.input-wrap.valid {
+    border-color: #86EFAC;
+}
+
+.auth-submit,
+.place-order-btn,
+.coupon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 0;
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-submit,
+.place-order-btn {
+    width: 100%;
+    min-height: 3.35rem;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(135deg, #F4A261, #E76F51);
+    box-shadow: 0 14px 28px rgba(231, 111, 81, 0.22);
+}
+
+.auth-submit:hover,
+.place-order-btn:hover,
+.coupon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(231, 111, 81, 0.28);
+}
+
+.auth-submit:active,
+.place-order-btn:active,
+.coupon-btn:active {
+    transform: translateY(0);
+}
+
+.coupon-btn {
+    min-height: 3rem;
+    padding: 0 1.1rem;
+    border-radius: 1rem;
+    background: #0F172A;
+    color: white;
+    white-space: nowrap;
+}
+
+.checkout-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.8rem;
+    background: #FFFFFF;
+    border: 1px solid #EEF2F7;
+    border-radius: 1.35rem;
+}
+
+.checkout-item img {
+    width: 64px;
+    height: 64px;
+    border-radius: 1rem;
+    object-fit: cover;
+}
+
+.empty-cart-box {
+    border: 1px dashed #CBD5E1;
+    border-radius: 1.5rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #64748B;
+    background: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+    .auth-card,
+    .checkout-card {
+        border-radius: 1.5rem;
+    }
+
+    .place-order-btn,
+    .auth-submit {
+        min-height: 3.6rem;
+        font-size: 1rem;
+    }
+}
+
+.checkout-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.checkout-option:hover {
+    border-color: #F4A261;
+    background: #FFF7ED;
+    transform: translateY(-1px);
+}
+
+.empty-cart-box,
+.empty-cart-card {
+    background: linear-gradient(145deg, #ffffff, #fff7ed);
+    border: 1px solid rgba(244, 162, 97, 0.18);
+    border-radius: 2rem;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+/* =====================================================
+   Dark mode – auth & checkout pages
+   ===================================================== */
+
+/* --- Page background --- */
+html.dark .auth-page,
+html[data-bs-theme="dark"] .auth-page {
+    background:
+        radial-gradient(circle at top left,  rgba(244,162,97,.10), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(231,111,81,.08), transparent 30rem),
+        var(--main-bg, #0b1120);
+}
+
+/* --- Cards --- */
+html.dark .auth-card,
+html[data-bs-theme="dark"] .auth-card,
+html.dark .checkout-card,
+html[data-bs-theme="dark"] .checkout-card {
+    background: var(--card-bg, #111827) !important;
+    color: var(--main-text, #f8fafc) !important;
+    border-color: var(--card-border, rgba(255,255,255,.14)) !important;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 8px 24px rgba(244,162,97,.06) !important;
+}
+
+/* --- Headings inside the card --- */
+html.dark .auth-card h1,
+html[data-bs-theme="dark"] .auth-card h1 {
+    color: var(--main-text, #f8fafc) !important;
+}
+
+/* --- Sub-text / helper text --- */
+html.dark .auth-card p.text-slate-500,
+html.dark .auth-card p.text-sm,
+html[data-bs-theme="dark"] .auth-card p.text-slate-500,
+html[data-bs-theme="dark"] .auth-card p.text-sm {
+    color: var(--muted-text, #cbd5e1) !important;
+}
+
+/* --- Form labels --- */
+html.dark .form-label,
+html[data-bs-theme="dark"] .form-label {
+    color: var(--main-text, #f8fafc) !important;
+}
+
+/* --- Input wrappers --- */
+html.dark .input-wrap,
+html[data-bs-theme="dark"] .input-wrap {
+    background: var(--input-bg, #0f172a) !important;
+    border-color: var(--input-border, rgba(255,255,255,.18)) !important;
+}
+
+html.dark .input-wrap:focus-within,
+html[data-bs-theme="dark"] .input-wrap:focus-within {
+    border-color: #F4A261 !important;
+    box-shadow: 0 0 0 4px rgba(244,162,97,.20) !important;
+}
+
+/* --- Inputs themselves --- */
+html.dark .input-wrap input,
+html.dark .input-wrap select,
+html[data-bs-theme="dark"] .input-wrap input,
+html[data-bs-theme="dark"] .input-wrap select {
+    color: var(--input-text, #f8fafc) !important;
+    background: transparent !important;
+    -webkit-text-fill-color: var(--input-text, #f8fafc) !important;
+}
+
+html.dark .input-wrap input::placeholder,
+html[data-bs-theme="dark"] .input-wrap input::placeholder {
+    color: var(--muted-text, #94a3b8) !important;
+    opacity: .8;
+}
+
+/* Fix browser autofill background in dark mode */
+html.dark .input-wrap input:-webkit-autofill,
+html[data-bs-theme="dark"] .input-wrap input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--input-bg, #0f172a) inset !important;
+    -webkit-text-fill-color: var(--input-text, #f8fafc) !important;
+    caret-color: var(--input-text, #f8fafc);
+}
+
+/* --- Icons inside input wrappers --- */
+html.dark .input-wrap i,
+html[data-bs-theme="dark"] .input-wrap i {
+    color: var(--muted-text, #94a3b8) !important;
+}
+
+/* --- Password toggle button --- */
+html.dark .password-toggle,
+html[data-bs-theme="dark"] .password-toggle {
+    color: var(--muted-text, #94a3b8) !important;
+}
+
+/* --- Validation states in dark mode --- */
+html.dark .input-wrap.valid,
+html[data-bs-theme="dark"] .input-wrap.valid {
+    border-color: #4ade80 !important;
+}
+
+html.dark .input-wrap.invalid,
+html[data-bs-theme="dark"] .input-wrap.invalid {
+    border-color: #f87171 !important;
+}
+
+/* --- Error messages --- */
+html.dark .field-error,
+html[data-bs-theme="dark"] .field-error {
+    color: #fca5a5 !important;
+}
+
+/* --- PHP error alert box --- */
+html.dark .auth-card .bg-red-50,
+html[data-bs-theme="dark"] .auth-card .bg-red-50 {
+    background: rgba(239, 68, 68, .15) !important;
+    border-color: rgba(239, 68, 68, .35) !important;
+    color: #fca5a5 !important;
+}
+
+/* --- "Already have an account?" link text --- */
+html.dark .auth-card .text-slate-500,
+html[data-bs-theme="dark"] .auth-card .text-slate-500 {
+    color: var(--muted-text, #cbd5e1) !important;
+}
+
+/* --- Demo credentials hint text --- */
+html.dark .auth-card .text-slate-400,
+html[data-bs-theme="dark"] .auth-card .text-slate-400 {
+    color: #64748b !important;
+}
+
+/* --- Checkout items --- */
+html.dark .checkout-item,
+html[data-bs-theme="dark"] .checkout-item {
+    background: var(--card-soft-bg, #1e293b) !important;
+    border-color: var(--card-border, rgba(255,255,255,.10)) !important;
+}
+
+/* --- Checkout options --- */
+html.dark .checkout-option,
+html[data-bs-theme="dark"] .checkout-option {
+    border-color: var(--card-border, rgba(255,255,255,.14)) !important;
+    background: transparent;
+}
+
+html.dark .checkout-option:hover,
+html[data-bs-theme="dark"] .checkout-option:hover {
+    background: rgba(244,162,97,.08) !important;
+    border-color: #F4A261 !important;
+}
+
+/* --- Empty cart box --- */
+html.dark .empty-cart-box,
+html.dark .empty-cart-card,
+html[data-bs-theme="dark"] .empty-cart-box,
+html[data-bs-theme="dark"] .empty-cart-card {
+    background: linear-gradient(145deg, #111827, #1a1f2e) !important;
+    border-color: var(--card-border, rgba(255,255,255,.12)) !important;
+    color: var(--muted-text, #cbd5e1) !important;
+}
